@@ -135,7 +135,7 @@ export default function ProjectPage() {
                       href={project.liveUrl}
                       target="_blank"
                       rel="noreferrer"
-                      className="inline-flex h-11 items-center rounded-lg bg-zinc-100 px-5 text-sm font-medium text-zinc-950 transition hover:bg-white"
+                      className="inline-flex h-11 items-center rounded-lg bg-indigo-500 text-white hover:bg-indigo-400 hover:shadow-[0_0_30px_rgba(99,102,241,0.2)] px-5 text-sm font-medium text-zinc-950 transition hover:bg-white"
                     >
                       Visit project
                       <ArrowUpRight className="ml-2 h-4 w-4" />

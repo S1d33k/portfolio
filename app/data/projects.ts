@@ -39,6 +39,81 @@ export interface Project {
 }
 
 export const projects: Project[] = [
+    {
+    slug: "global-commerce-platform",
+  
+    title: "Global Commerce Platform",
+    
+    liveUrl: "https://infiovate.onrender.com",
+   
+    description:
+      "A production-oriented ecommerce platform built from the ground up with a React frontend, Node.js backend, MongoDB, dynamic content management, product infrastructure, and a security-conscious API architecture.",
+  
+    category: "Full-Stack",
+  
+    status: "In Development",
+  
+    technologies: [
+      "React",
+      "Node.js",
+      "Express",
+      "MongoDB",
+      "Tailwind CSS",
+      "REST APIs",
+    ],
+  
+    year: "2026",
+  
+    featured: true,
+  
+    overview:
+      "A full-stack ecommerce platform engineered for a real-world business, combining product management, dynamic content architecture, category and hub systems, media management, authentication, API-driven workflows, SEO infrastructure, and a responsive React storefront.",
+  
+    problem:
+      "Building an ecommerce platform for a real business requires much more than displaying products and processing orders. The system needs a flexible product architecture, reliable APIs, dynamic content management, secure authentication, media handling, search and filtering, SEO capabilities, and an administrative workflow that can evolve as the business grows.",
+  
+    approach: [
+      "Design the platform around clear product, category, content, and user domains.",
+      "Separate the React storefront from backend business logic through a REST API.",
+      "Build reusable frontend components and a consistent design system.",
+      "Create a dynamic page builder instead of hardcoding every marketing page.",
+      "Design product and category schemas around the platform's business requirements.",
+      "Build reusable media management infrastructure for product and content assets.",
+      "Treat authentication, authorization, validation, and API security as first-class concerns.",
+      "Design the platform so new products, categories, hubs, and content can be added without restructuring the application.",
+    ],
+  
+    architecture: [
+      "React storefront",
+      "Express REST API",
+      "Node.js backend",
+      "MongoDB persistence",
+      "Dynamic page builder",
+      "Product and category management",
+      "Media management system",
+      "Reusable component architecture",
+    ],
+  
+    security: [
+      "Authentication",
+      "Authorization",
+      "Input validation",
+      "API rate limiting",
+      "Protected application routes",
+      "Secure error handling",
+      "Controlled media uploads",
+      "Security-conscious API design",
+    ],
+  
+    outcomes: [
+      "Built and deployed the platform from the ground up.",
+      "Centralized product and content management through the admin system.",
+      "Reduced dependence on hardcoded marketing pages through the dynamic page builder.",
+      "Implemented reusable product, category, and media management workflows.",
+      "Created a security-conscious REST API architecture.",
+    ],
+  },
+  
   {
     slug: "security-automation-platform",
 
@@ -101,69 +176,6 @@ export const projects: Project[] = [
   },
 
   {
-    slug: "full-stack-web-platform",
-
-    title: "Full-Stack Web Platform",
-
-    description:
-      "A production-oriented web platform combining a React frontend, Node.js backend, database integration, authentication, and API-driven architecture.",
-
-    category: "Full-Stack",
-
-    status: "In Development",
-
-    technologies: [
-      "React",
-      "Node.js",
-      "MongoDB",
-      "Express",
-      "Tailwind CSS",
-    ],
-
-    year: "2026",
-
-    featured: true,
-
-    overview:
-      "A complete full-stack application designed around a modular frontend, API-driven backend, database persistence, authentication, and scalable application architecture.",
-
-    problem:
-      "Building a useful application involves more than creating interfaces. The system needs reliable data flow, authentication, validation, error handling, security boundaries, and an architecture that can evolve as requirements change.",
-
-    approach: [
-      "Design the API around clear domain boundaries.",
-      "Separate frontend presentation from backend business logic.",
-      "Create reusable React components.",
-      "Use database schemas that reflect the application's domain.",
-      "Treat authentication and validation as first-class concerns.",
-    ],
-
-    architecture: [
-      "React frontend",
-      "Express API",
-      "Node.js backend",
-      "MongoDB persistence",
-      "Reusable component system",
-    ],
-
-    security: [
-      "Authentication",
-      "Authorization",
-      "Input validation",
-      "API rate limiting",
-      "Secure error handling",
-      "Protected application routes",
-    ],
-
-    outcomes: [
-      "Modular application architecture",
-      "Reusable frontend components",
-      "Clear API boundaries",
-      "Security-conscious backend design",
-    ],
-  },
-
-  {
     slug: "python-automation-system",
 
     title: "Python Automation System",
@@ -174,7 +186,9 @@ export const projects: Project[] = [
     category: "Automation",
 
     status: "Case Study",
-
+    
+    github: "https://github.com/S1d33k",
+    
     technologies: [
       "Python",
       "REST APIs",

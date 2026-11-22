@@ -3,6 +3,9 @@ import { ArrowRight, CheckCircle2 } from "lucide-react";
 import Container from "../ui/Container";
 import Reveal from "../motion/Reveal";
 
+const ACCESS_KEY =
+  "51aa33ecf4cda186b8f717f2d353b26dedeff24b8219375fb387c73edb4a209a";
+
 const initialForm = {
   name: "",
   email: "",
@@ -14,26 +17,54 @@ const initialForm = {
 export default function ContactForm() {
   const [form, setForm] = useState(initialForm);
   const [submitted, setSubmitted] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
+  const [errorMessage, setErrorMessage] = useState<string | null>(null);
 
-  function updateField(
-    field: keyof typeof initialForm,
-    value: string
-  ) {
+  function updateField(field: keyof typeof initialForm, value: string) {
     setForm((current) => ({
       ...current,
       [field]: value,
     }));
   }
 
-  function handleSubmit(event: FormEvent<HTMLFormElement>) {
+  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    setSubmitting(true);
+    setErrorMessage(null);
 
-    /*
-     * Backend/email integration will be added later.
-     *
-     * For now we only demonstrate the completed UI state.
-     */
-    setSubmitted(true);
+    const formData = new FormData(event.currentTarget);
+    if (!formData.has("accessKey")) {
+      formData.set("accessKey", ACCESS_KEY);
+    }
+
+    try {
+      const response = await fetch("https://silentforms.com/api/submit", {
+        method: "POST",
+        headers: {
+          Accept: "application/json",
+        },
+        body: formData,
+      });
+
+      const result = await response.json();
+
+      if (!response.ok || result.success === false) {
+        throw new Error(result.message || "Failed to submit form.");
+      }
+
+      event.currentTarget.reset();
+      setForm(initialForm);
+      setSubmitted(true);
+    } catch (error) {
+      console.error("Form submission error:", error);
+      setErrorMessage(
+        error instanceof Error
+          ? error.message
+          : "Something went wrong while sending your message. Please try again."
+      );
+    } finally {
+      setSubmitting(false);
+    }
   }
 
   if (submitted) {
@@ -47,18 +78,19 @@ export default function ContactForm() {
               </div>
 
               <h2 className="mt-7 text-3xl font-semibold tracking-tight text-zinc-100">
-                Message prepared.
+                Message sent.
               </h2>
 
               <p className="mx-auto mt-4 max-w-lg text-sm leading-7 text-zinc-500">
-                The form interface is working. Once the contact backend is
-                connected, submissions will be delivered automatically.
+                Thanks for reaching out. I've received your inquiry and will
+                get back to you soon.
               </p>
 
               <button
                 type="button"
                 onClick={() => {
                   setSubmitted(false);
+                  setErrorMessage(null);
                   setForm(initialForm);
                 }}
                 className="mt-8 text-sm text-zinc-400 underline underline-offset-4 transition hover:text-zinc-200"
@@ -88,15 +120,12 @@ export default function ContactForm() {
 
               <h2 className="text-[clamp(2.25rem,5vw,4rem)] font-semibold leading-[0.98] tracking-[-0.05em] text-zinc-100">
                 Tell me what
-                <span className="block text-zinc-500">
-                  you're building.
-                </span>
+                <span className="block text-zinc-500">you're building.</span>
               </h2>
 
               <p className="mt-6 max-w-md text-base leading-7 text-zinc-500">
-                You don't need a perfectly defined specification. Give me
-                enough context to understand the problem and we'll work from
-                there.
+                You don't need a perfectly defined specification. Give me enough
+                context to understand the problem and we'll work from there.
               </p>
 
               <div className="mt-10 space-y-5">
@@ -114,9 +143,7 @@ export default function ContactForm() {
                       0{index + 1}
                     </span>
 
-                    <span className="text-sm text-zinc-500">
-                      {question}
-                    </span>
+                    <span className="text-sm text-zinc-500">{question}</span>
                   </div>
                 ))}
               </div>
@@ -155,9 +182,7 @@ export default function ContactForm() {
                   name="projectType"
                   value={form.projectType}
                   required
-                  onChange={(value) =>
-                    updateField("projectType", value)
-                  }
+                  onChange={(value) => updateField("projectType", value)}
                   options={[
                     "Full-Stack Development",
                     "Backend Development",
@@ -204,13 +229,25 @@ export default function ContactForm() {
                 />
               </div>
 
+              {errorMessage && (
+                <p
+                  role="alert"
+                  className="mt-4 rounded-lg border border-red-500/20 bg-red-500/10 px-4 py-3 text-xs text-red-300"
+                >
+                  {errorMessage}
+                </p>
+              )}
+
               <button
                 type="submit"
-                className="group mt-7 inline-flex min-h-12 w-full items-center justify-center rounded-lg bg-indigo-500 px-5 text-sm font-medium text-white transition-all duration-300 hover:bg-indigo-400 hover:shadow-[0_0_30px_rgba(99,102,241,0.2)]"
+                disabled={submitting}
+                className="group mt-7 inline-flex min-h-12 w-full items-center justify-center rounded-lg bg-indigo-500 px-5 text-sm font-medium text-white transition-all duration-300 hover:bg-indigo-400 hover:shadow-[0_0_30px_rgba(99,102,241,0.2)] disabled:cursor-not-allowed disabled:opacity-60"
               >
-                Send Message
+                {submitting ? "Sending..." : "Send Message"}
 
-                <ArrowRight className="ml-2 h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
+                {!submitting && (
+                  <ArrowRight className="ml-2 h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
+                )}
               </button>
 
               <p className="mt-4 text-center text-[11px] leading-5 text-zinc-700">

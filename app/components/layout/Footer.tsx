@@ -10,7 +10,7 @@ export default function Footer() {
 
       <div className="flex items-center gap-5 text-sm text-zinc-600">
         <a
-          href="YOUR_GITHUB_URL"
+          href="https://github.com/S1d33k"
           target="_blank"
           rel="noreferrer"
           className="transition hover:text-zinc-300"
@@ -19,7 +19,7 @@ export default function Footer() {
         </a>
       
         <a
-          href="YOUR_LINKEDIN_URL"
+          href="https://ng.linkedin.com/in/cdeek"
           target="_blank"
           rel="noreferrer"
           className="transition hover:text-zinc-300"

@@ -8,20 +8,20 @@ import Reveal from "../motion/Reveal";
 const contactLinks = [
   {
     label: "Email",
-    value: "your-email@example.com",
-    href: "mailto:your-email@example.com",
+    value: "sabubakarsadiq77@gmail.com",
+    href: "mailto:sabubakarsadiq77@gmail.com",
     icon: Mail,
   },
   {
     label: "GitHub",
-    value: "github.com/yourusername",
-    href: "https://github.com/yourusername",
+    value: "github.com/S1d33k",
+    href: "https://github.com/S1d33k",
     icon: "Github",
   },
   {
     label: "LinkedIn",
-    value: "linkedin.com/in/yourusername",
-    href: "https://linkedin.com/in/yourusername",
+    value: "linkedin.com/in/cdeek",
+    href: "https://ng.linkedin.com/in/cdeek",
     icon: "Linkedin",
   },
 ];

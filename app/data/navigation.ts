@@ -27,5 +27,5 @@ export const navigation = [
 
 export const cvLink = {
   label: "Download CV",
-  href: "/assets/cv/Abubakar-Sadiq-CV.pdf",
+  href: "/cv/Abubakar-Sadiq-CV.pdf",
 };
