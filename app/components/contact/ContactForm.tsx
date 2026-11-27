@@ -52,7 +52,6 @@ export default function ContactForm() {
         throw new Error(result.message || "Failed to submit form.");
       }
 
-      event.currentTarget.reset();
       setForm(initialForm);
       setSubmitted(true);
     } catch (error) {
@@ -189,20 +188,6 @@ export default function ContactForm() {
                     "Automation",
                     "Security",
                     "Other",
-                  ]}
-                />
-
-                <SelectField
-                  label="Budget"
-                  name="budget"
-                  value={form.budget}
-                  onChange={(value) => updateField("budget", value)}
-                  options={[
-                    "Not sure yet",
-                    "Under $500",
-                    "$500 – $1,000",
-                    "$1,000 – $5,000",
-                    "$5,000+",
                   ]}
                 />
               </div>
